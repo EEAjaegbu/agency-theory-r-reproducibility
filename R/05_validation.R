@@ -38,7 +38,13 @@ validate_original <- function(prep, stats, models, bootstrap_results, hc3,
   tab <- do.call(rbind, checks)
   utils::write.csv(tab, out_path, row.names = FALSE)
   if (!all(tab$Pass)) {
-    warning('Some original-data validation checks failed. See validation_checks.csv.')
+    failed <- tab$Check[!tab$Pass]
+    stop(
+      paste0('Original-data numerical validation FAILED: ',
+             paste(failed, collapse = '; '),
+             '. See ', normalizePath(out_path, winslash = '/', mustWork = FALSE)),
+      call. = FALSE
+    )
   }
   tab
 }

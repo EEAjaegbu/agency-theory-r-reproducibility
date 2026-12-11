@@ -2,7 +2,7 @@
 
 **Current repository:** https://github.com/EEAjaegbu/agency-theory-r-reproducibility  
 **Status (11 December 2026):** Public GitHub repository with an MIT license, `.gitignore`, a successful synthetic GitHub Actions pipeline, and author-reported 17/17 local original-data numerical validation checks.  
-**Purpose:** Maintain the existing project and prepare a safe, versioned release; these instructions do **not** create a new repository.
+**Purpose:** Maintain the already-public, versioned project, and prepare subsequent maintenance releases; these instructions do **not** create a new repository.
 
 ## 1. Update code and documentation on `main`
 
@@ -23,11 +23,11 @@ Only release material already approved for public sharing: source code, syntheti
 
 **Do not upload** the author's complete private R results ZIP or original questionnaire CSV as a release asset. GitHub automatically provides source snapshots for a tagged release.
 
-## 4. Create a GitHub release
+## 4. Create a subsequent GitHub release
 
 1. Go to [New release](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/releases/new).
-2. Create tag **`v1.0.0`** from the up-to-date `main` commit (only if it has not already been used).
-3. Suggested title: **`v1.0.0 — Initial R Reproducibility Release`**.
+2. Create the **next unused tag** (for example, `v1.0.1`) from an up-to-date, tested `main` commit. Never move the existing `v1.0.0` tag.
+3. Suggested title for maintenance updates: **`v1.0.1 — Reproducibility Hardening and CI Expansion`**.
 4. Explain the eight hypotheses, bootstrap, HC3, eligibility sensitivity, the tested synthetic workflow, author-reported original-data validation and the confidential-data restriction.
 5. Leave pre-release unchecked if this is the intended stable first version; publish the release.
 6. Recheck [Releases](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/releases) and the Actions badge afterward.

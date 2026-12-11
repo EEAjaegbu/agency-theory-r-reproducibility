@@ -7,6 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-8244-5633"
 publication_date: 2026-12-11
 type: software
+version: "1.0.1"
+repository-code: "https://github.com/EEAjaegbu/agency-theory-r-reproducibility"
 references:
   - type: article
     title: "From Information Asymmetry to Agency Costs: Preliminary Evidence on Internal Audit, Board Independence and Managerial Accountability in Nigerian Financial Institutions"
