@@ -10,6 +10,7 @@
 # This executes the PUBLIC run_all.R implementation rather than the
 # author's separate personal standalone script.
 
+verify_private_original <- function() {
 source_candidates <- unlist(lapply(sys.frames(), function(frame) {
   if (is.null(frame$ofile)) character(0) else as.character(frame$ofile)
 }), use.names = FALSE)
@@ -65,3 +66,6 @@ if (!nrow(checks) || anyNA(checks$Pass) || !all(checks$Pass)) {
 cat("SUCCESS: ", nrow(checks), "/", nrow(checks), " original numerical validation checks passed.\n", sep = "")
 cat("Private results stored in outputs/original/ (excluded from Git).\n")
 cat("DO NOT upload original-data outputs, CSV, or diagnostics to GitHub.\n")
+}
+
+verify_private_original()
