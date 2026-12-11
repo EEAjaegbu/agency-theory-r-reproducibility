@@ -1,0 +1,36 @@
+name: Generate candidate renv dependency lockfile
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  generate-candidate-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Generate renv.lock in clean R environment
+        run: |
+          Rscript -e 'install.packages("renv"); renv::init(bare = TRUE); renv::install("ggplot2"); renv::snapshot(type = "all", prompt = FALSE)'
+      - name: Display generated lockfile for review
+        run: |
+          echo BEGIN_RENV_LOCKFILE_JSON
+          cat renv.lock
+          echo
+          echo END_RENV_LOCKFILE_JSON
+      - name: Upload dependency snapshot (no research data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-renv-lock
+          path: |
+            renv.lock
+            .Rprofile
+            renv/activate.R
+          if-no-files-found: error
