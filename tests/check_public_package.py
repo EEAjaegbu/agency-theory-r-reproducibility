@@ -23,7 +23,7 @@ assert not missing, f'Required public files missing: {missing}'
 try:
     proc = subprocess.run(['git', '-C', str(root), 'ls-files', '-z'],
                           check=True, capture_output=True)
-    tracked = [x.decode('utf-8') for x in proc.stdout.split(b'\\0') if x]
+    tracked = [x.decode('utf-8') for x in proc.stdout.split(bytes([0])) if x]
     assert tracked, 'git reported no tracked files'
 except (FileNotFoundError, subprocess.CalledProcessError):
     tracked = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()]
