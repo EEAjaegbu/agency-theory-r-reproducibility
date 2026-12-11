@@ -1,5 +1,7 @@
 # Agency Theory in Nigerian Financial Institutions — R Reproducibility Repository
 
+[![R synthetic reproducibility check](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/actions/workflows/r-reproducibility-check.yml/badge.svg?branch=main)](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/actions/workflows/r-reproducibility-check.yml)
+
 **A transparent, documented reproduction and sensitivity analysis of a published cross-sectional governance study.**
 
 **Author:** Ebuka Emmanuel Ajaegbu  
