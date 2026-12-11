@@ -7,7 +7,9 @@
 **Journal:** *International Journal of Innovative Science and Research Technology*, 11(9), 2981–3002  
 **DOI:** <https://doi.org/10.38124/ijisrt/26sep1387>  
 **Scope:** Reproduction and methodological sensitivity analysis, **not** causal identification.
+## Research visualisations
 
+![Agency Theory reproduction figures](figures/public-preview/00_preview_contact_sheet.png)
 > [!IMPORTANT]
 > **Participant privacy:** The original 33-row questionnaire dataset is deliberately **not included** in this GitHub-ready archive. The published ethics section states that individual responses were confidential and results were reported in aggregate. Do not upload the source CSV, row-level diagnostics, or respondent-level figures without specific authorization and a disclosure-risk review. See [`documentation/PRIVACY_AND_DATA_AVAILABILITY.md`](documentation/PRIVACY_AND_DATA_AVAILABILITY.md).
 
