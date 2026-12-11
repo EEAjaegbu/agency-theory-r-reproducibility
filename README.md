@@ -167,6 +167,8 @@ Only run this mode if you are the data custodian or have approved access to the 
 4. Inspect the results in `outputs/original/tables/`, especially **`15_validation_checks.csv`**. All deterministic checks should pass if the dataset and analysis definitions match the reference.
 5. Review `outputs/original/figures/` and `outputs/original/SESSION_INFO.txt` privately.
 
+**RStudio one-click option for authorised original data:** Open [`RUN_PRIVATE_VALIDATION.R`](RUN_PRIVATE_VALIDATION.R) and click **Source**. The helper runs the exact public modular pipeline with 10,000 bootstrap draws and verifies the local 17-check report. If the default private CSV is missing, it opens a file chooser. This launcher must be run only on a computer authorised to hold the original data; no data are uploaded.
+
 > **RStudio note:** `source("run_all.R")` launches **demo mode by default**. For original mode, use the terminal command above (e.g., RStudio's Terminal tab). Do not switch the public source to original mode or commit a locally edited copy containing private paths.
 
 The standalone script offers the same research calculations, but its file-path/run instructions should be followed as documented in that script. The public repository cannot reproduce the paper's exact original empirical values without the approved source dataset.
