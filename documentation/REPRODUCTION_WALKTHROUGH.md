@@ -87,7 +87,7 @@ The indirect statistical association is `a*b`. On the same observations, linear 
 
 Expected original `a=.780454`, `b=.397495`, `a*b=.310226`, `c=.537511`, `c'=.227285`.
 
-For `B=10000`, bootstrap iteration `i` samples `n` **entire respondent rows** with replacement and refits the two paths. The code collects the products, computes their mean, standard deviation, observed-minus-bootstrap bias, proportion positive and percentile quantiles at 2.5%/97.5%. It uses `set.seed(20260929)` at the start of **each** sample's bootstrap to reproduce the R procedure used during the validation exercise. Python's original resampling sequence differs.
+For `B=10000`, bootstrap iteration `i` samples `n` **entire respondent rows** with replacement and refits the two paths. The code collects the products, computes their mean, standard deviation, **bootstrap bias = mean(bootstrap estimates) − observed indirect estimate**, proportion positive and percentile quantiles at 2.5%/97.5%. It uses `set.seed(20260929)` at the start of **each** sample's bootstrap to reproduce the R procedure used during the validation exercise. Python's original resampling sequence differs.
 
 R verification experience:
 
@@ -121,7 +121,7 @@ Original EH5 slope remains B=.293460, but standard error changes from .121982 to
 
 Diagnostics include fitted values, residuals, externally studentized residuals, leverage, Cook's distance and a Koenker studentized Breusch–Pagan auxiliary test. Screening rules Cook D>4/n and leverage>2p/n (where p includes the intercept) are **review triggers**, not exclusion instructions.
 
-Original EH5 input-row 28: IAE=1.444444, MA=3.833333, leverage=.467732, Cook D=1.982571. The script's leave-one-out results are labelled diagnostic and do not edit the primary dataset or remove legitimate participants. **Never choose a deletion to improve significance.**
+The original EH5 fit has at least one highly influential observation (maximum Cook's D approximately 1.98). Respondent-row identifiers and individual scores are intentionally **not reproduced in this public document**; they remain available to the authorised analyst in private local outputs. The script's leave-one-out results are diagnostic and do not edit the primary dataset or remove legitimate participants. **Never choose a deletion to improve significance.**
 
 ## 10. Eligibility sensitivity
 
@@ -131,6 +131,6 @@ IAE→MA loses nominal statistical significance in both restricted subsamples, w
 
 ## 11. Inspect, verify, document
 
-Review generated `tables/` and `figures/`, run `tests/smoke_test.R` in R, verify `15_validation_checks.csv` for original mode, and save `SESSION_INFO.txt` as the software environment record. Inspect all figures visually before posting them on GitHub or submitting them to a journal.
+Review locally generated `tables/` and `figures/`, run `tests/smoke_test.R` in R, inspect original-mode validation checks, and retain `SESSION_INFO.txt` (or the standalone pipeline's `R_SESSION_INFO.txt`) as the software environment record. Inspect all figures visually and perform a disclosure-risk assessment before sharing any original-data outputs.
 
-**Software verification limitation:** The draft R code was prepared in an environment without an R runtime and has not yet been executed end-to-end there. Independent calculations were checked against the source using Python; do not claim that the code has been empirically R-tested until the smoke test and complete original-data execution pass on your R installation.
+**Verified execution as of 11 December 2026:** The author completed the original-data analysis on Windows 11 using **R 4.6.2** and **ggplot2 4.0.5**, with **17/17 selected numerical verification checks passing**, **10,000 valid bootstrap draws in each of the three samples**, and **11 figure sets** generated in PNG and PDF formats. Separately, the public GitHub Actions synthetic workflow passed. The author's successful run establishes that the workflow is operational with the author's original dataset; it does **not** establish independent reproduction by a researcher who lacks access to the confidential data. The original private results ZIP, respondent-level diagnostics and identifying file paths should not be publicly attached to GitHub releases.
