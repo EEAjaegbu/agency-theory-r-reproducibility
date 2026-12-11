@@ -25,6 +25,17 @@ jobs:
           cat renv.lock
           echo
           echo END_RENV_LOCKFILE_JSON
+      - name: Print bootstrap metadata for reproducible activation
+        run: |
+          echo BEGIN_RENV_RPROFILE
+          cat .Rprofile
+          echo END_RENV_RPROFILE
+          echo BEGIN_RENV_ACTIVATE
+          cat renv/activate.R
+          echo END_RENV_ACTIVATE
+          echo BEGIN_RENV_SETTINGS
+          cat renv/settings.json
+          echo END_RENV_SETTINGS
       - name: Upload dependency snapshot (no research data)
         uses: actions/upload-artifact@v4
         with:
