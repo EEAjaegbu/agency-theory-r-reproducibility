@@ -27,6 +27,7 @@
 - [Research design and constructs](#research-design-and-constructs)
 - [Empirical hypotheses and models](#empirical-hypotheses-and-models)
 - [Reproducibility and validation status](#reproducibility-and-validation-status)
+- [Reproducible R environment](#reproducible-r-environment)
 - [Quick start: synthetic demonstration](#quick-start-synthetic-demonstration)
 - [Reproduce with authorised original data](#reproduce-with-authorised-original-data)
 - [Analytical procedures](#analytical-procedures)
@@ -98,6 +99,18 @@ Response mapping is `Strongly disagree = 1`, `Disagree = 2`, `Neither agree nor 
 | **Software environment reported by local run** | **R 4.6.2** on Windows 11; **ggplot2 4.0.5** | Records the author's local environment for this verification exercise |
 
 **Important distinction:** GitHub Actions runs a **synthetic smoke test** with **100** bootstrap draws; it does **not** run the original participant data or validate the published bootstrap interval endpoints. The original-data checks were completed separately on the author's computer. Exact independent verification is constrained by the confidential-data access policy, and no claim of independent external replication is made.
+
+## Reproducible R environment
+
+The proposed v1.0.1 maintenance update adds a real [`renv.lock`](renv.lock) created on an R 4.6.2 GitHub Actions runner, with `ggplot2` 4.0.5 and recorded dependency versions. To restore the recorded software packages in an R session started from this repository:
+
+```r
+install.packages("renv")  # only if the package is not already available
+renv::restore(prompt = FALSE)
+renv::status()
+```
+
+The lockfile pins R **packages**, not the R executable or operating system. The accompanying [software environment guide](documentation/REPRODUCIBLE_R_ENVIRONMENT.md) describes limitations, synthetic testing and private original-data verification.
 
 ## Quick start: synthetic demonstration
 
