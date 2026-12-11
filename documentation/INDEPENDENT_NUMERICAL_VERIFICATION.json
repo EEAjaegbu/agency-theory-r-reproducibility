@@ -1,0 +1,23 @@
+{
+  "source_schema": "33 rows, 51 columns, 38 Likert items",
+  "consented": 33,
+  "A1_current_FI": 23,
+  "strict_A1_A2_A3": 20,
+  "verified_primary_B": {
+    "EH1": 0.7804535354855574,
+    "EH2": 0.592388238310967,
+    "EH4": -0.008453666059162854,
+    "EH5": 0.29345997476517655,
+    "EH6": 0.43681896386924035,
+    "EH7": 0.4921143184859491
+  },
+  "verified_hc3_p": {
+    "EH5": 0.24235134334423503,
+    "EH6": 0.017386847535254133,
+    "EH7": 1.911708770798438e-05
+  },
+  "verified_pearson_IA_PAC": 0.8180623844095991,
+  "source_data_excluded_from_public_package": true,
+  "R_runtime_available_here": false,
+  "note": "These checks were calculated independently in Python; the bundled R code must still be run and tested by the author on an R installation."
+}

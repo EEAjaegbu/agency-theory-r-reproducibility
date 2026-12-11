@@ -1,0 +1,4 @@
+Sample,N,Indirect_ab,R_bootstrap_CI_low,R_bootstrap_CI_high
+All 33,33,0.310226,0.013168,0.78065
+Current FI 23,23,0.405028,0.001382,1.019076
+Strict 20,20,0.318003,-0.092214,0.844006

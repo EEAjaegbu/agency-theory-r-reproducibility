@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this analysis, cite the published article."
+title: "Agency Theory in Nigerian Financial Institutions: R Reproduction"
+authors:
+  - family-names: "Ajaegbu"
+    given-names: "Ebuka Emmanuel"
+    orcid: "https://orcid.org/0009-0000-8244-5633"
+publication_date: 2026-12-11
+type: software
+references:
+  - type: article
+    title: "From Information Asymmetry to Agency Costs: Preliminary Evidence on Internal Audit, Board Independence and Managerial Accountability in Nigerian Financial Institutions"
+    authors:
+      - family-names: "Ajaegbu"
+        given-names: "Ebuka Emmanuel"
+    year: 2026
+    doi: "10.38124/ijisrt/26sep1387"
