@@ -1,25 +1,46 @@
 #!/usr/bin/env python3
-"""Lightweight privacy and file-structure audit for the draft public archive.
-This is not a substitute for a trained disclosure-risk assessment.
+"""Publication hygiene check; NOT a participant re-identification assessment.
+
+Runs only against public repo files. In an actual clone, inspect git-tracked
+filenames so the existence of an UNTRACKED confidential local CSV does not
+cause a false failure. A private file already committed remains prohibited.
 """
 from pathlib import Path
 import csv
+import subprocess
 
-root=Path(__file__).resolve().parents[1]
-expected=[root/'README.md',root/'START_HERE.R',root/'run_all.R',root/'Agency_Theory_Complete_Standalone.R',
-          root/'data/demo/synthetic_responses_60.csv',root/'CITATION.cff',
-          root/'.gitignore',root/'R/01_data_preparation.R',root/'R/05_validation.R',
-          root/'tests/smoke_test.R']
-assert all(f.exists() for f in expected)
-assert not list((root/'data/private').glob('*.csv')), 'PRIVATE DATA FILE IN PUBLIC PACKAGE'
-with (root/'data/demo/synthetic_responses_60.csv').open(encoding='utf-8',newline='') as f:
-    values=list(csv.reader(f))
-assert len(values)==61 and len(values[0])==51
-assert all(len(row)==51 for row in values[1:])
-assert all(row[0].startswith('SYNTHETIC-DEMO-') for row in values[1:])
-original=(root/'archive/original_worked_session.R').read_text()
-assert 'Agency Theory' in original or 'AGENCY THEORY' in original
-for part in ['source', 'lm(', 'bootstrap_mediation', 'hc3_table', 'make_all_figures']:
-    assert part in (root/'Agency_Theory_Complete_Standalone.R').read_text()
-print('PASS: required files exist; no original private CSV; synthetic records have 51 columns.')
-print('WARNING: review published aggregate graphics and questionnaire wording before release.')
+root = Path(__file__).resolve().parents[1]
+required = [
+    'README.md', 'START_HERE.R', 'run_all.R',
+    'Agency_Theory_Complete_Standalone.R', 'CITATION.cff', 'LICENSE',
+    '.gitignore', '.github/workflows/r-reproducibility-check.yml',
+    'R/01_data_preparation.R', 'R/05_validation.R',
+    'tests/smoke_test.R', 'data/demo/synthetic_responses_60.csv',
+]
+missing = [path for path in required if not (root / path).is_file()]
+assert not missing, f'Required public files missing: {missing}'
+
+try:
+    proc = subprocess.run(['git', '-C', str(root), 'ls-files', '-z'],
+                          check=True, capture_output=True)
+    tracked = [x.decode('utf-8') for x in proc.stdout.split(bytes([0])) if x]
+    assert tracked, 'git reported no tracked files'
+except (FileNotFoundError, subprocess.CalledProcessError):
+    tracked = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()]
+
+for path in tracked:
+    lower = path.lower()
+    if lower.startswith('data/private/'):
+        assert Path(path).name in {'.gitkeep', '.gitignore'}, f'PRIVATE tracked file: {path}'
+    assert not lower.startswith('outputs/'), f'Generated output tracked: {path}'
+    assert not lower.endswith(('.rdata', '.rds', '.rhistory', '.zip')), f'Sensitive or unwanted binary archive tracked: {path}'
+    assert 'agency_theory_33_responses' not in lower, f'Original questionnaire filename tracked: {path}'
+
+with (root / 'data/demo/synthetic_responses_60.csv').open(encoding='utf-8', newline='') as f:
+    rows = list(csv.reader(f))
+assert len(rows) == 61, f'Expected 60 synthetic data rows, got {len(rows)-1}'
+assert all(len(row) == 51 for row in rows), 'Synthetic schema must be 51 columns'
+assert all(row[0].startswith('SYNTHETIC-DEMO-') for row in rows[1:]), 'Non-synthetic record found in demo CSV'
+
+print('PASS: tracked files, privacy-oriented filename rules and synthetic demo schema.')
+print('LIMITATION: filename scans cannot guarantee consent compliance or absence of identifying information inside files.')

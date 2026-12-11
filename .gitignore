@@ -1,8 +1,17 @@
-data/private/*
+# Original respondent-level survey and generated outputs MUST remain local.
+data/private/
 outputs/
+
+# R / RStudio user workspace and editor state
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
+
+# renv: commit renv.lock and renv/activate.R, NOT project libraries
+renv/library/
+renv/staging/
+
+# Local operating-system / tooling clutter
 .DS_Store
 *.log

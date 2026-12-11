@@ -536,7 +536,7 @@ fig03_agency_scatter <- function(scores, out_dir) {
   }))
   g <- ggplot2::ggplot(dat, ggplot2::aes(X, Y)) +
     ggplot2::geom_point(size = 2.5, alpha = .75, colour = '#168D91',
-                        position = ggplot2::position_jitter(width = .025, height = .025)) +
+                        position = ggplot2::position_jitter(width = .025, height = .025, seed = 20260929L)) +
     ggplot2::geom_smooth(method = 'lm', formula = y ~ x, se = TRUE,
                          colour = '#102C43', fill = '#B6DEE0', linewidth = 1) +
     ggplot2::facet_wrap(~ Panel, nrow = 1) +
@@ -559,7 +559,7 @@ fig04_governance_scatter <- function(scores, out_dir) {
   }))
   g <- ggplot2::ggplot(dat, ggplot2::aes(X, Y)) +
     ggplot2::geom_point(size = 2.5, alpha = .7, colour = '#168D91',
-                        position = ggplot2::position_jitter(width = .02, height = .02)) +
+                        position = ggplot2::position_jitter(width = .02, height = .02, seed = 20260929L)) +
     ggplot2::geom_smooth(method = 'lm', formula = y ~ x, se = TRUE,
                          colour = '#102C43', fill = '#CDEAEA') +
     ggplot2::facet_wrap(~ Panel, ncol = 2) +
@@ -805,7 +805,13 @@ validate_original <- function(prep, stats, models, bootstrap_results, hc3,
   tab <- do.call(rbind, checks)
   utils::write.csv(tab, out_path, row.names = FALSE)
   if (!all(tab$Pass)) {
-    warning('Some original-data validation checks failed. See validation_checks.csv.')
+    failed <- tab$Check[!tab$Pass]
+    stop(
+      paste0('Original-data numerical validation FAILED: ',
+             paste(failed, collapse = '; '),
+             '. See ', normalizePath(out_path, winslash = '/', mustWork = FALSE)),
+      call. = FALSE
+    )
   }
   tab
 }
