@@ -33,6 +33,9 @@ jobs:
       - name: Audit public package files
         run: python3 tests/check_public_package.py
 
+      - name: Check private original-data launcher parses without data
+        run: Rscript -e 'invisible(parse(file="RUN_PRIVATE_VALIDATION.R"))'
+
       - name: Run mathematical smoke tests
         run: Rscript tests/smoke_test.R
 

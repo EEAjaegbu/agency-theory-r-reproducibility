@@ -27,6 +27,7 @@
 - [Research design and constructs](#research-design-and-constructs)
 - [Empirical hypotheses and models](#empirical-hypotheses-and-models)
 - [Reproducibility and validation status](#reproducibility-and-validation-status)
+- [Reproducible R environment](#reproducible-r-environment)
 - [Quick start: synthetic demonstration](#quick-start-synthetic-demonstration)
 - [Reproduce with authorised original data](#reproduce-with-authorised-original-data)
 - [Analytical procedures](#analytical-procedures)
@@ -99,6 +100,18 @@ Response mapping is `Strongly disagree = 1`, `Disagree = 2`, `Neither agree nor 
 
 **Important distinction:** GitHub Actions runs a **synthetic smoke test** with **100** bootstrap draws; it does **not** run the original participant data or validate the published bootstrap interval endpoints. The original-data checks were completed separately on the author's computer. Exact independent verification is constrained by the confidential-data access policy, and no claim of independent external replication is made.
 
+## Reproducible R environment
+
+The proposed v1.0.1 maintenance update adds a real [`renv.lock`](renv.lock) created on an R 4.6.2 GitHub Actions runner, with `ggplot2` 4.0.5 and recorded dependency versions. To restore the recorded software packages in an R session started from this repository:
+
+```r
+install.packages("renv")  # only if the package is not already available
+renv::restore(prompt = FALSE)
+renv::status()
+```
+
+The lockfile pins R **packages**, not the R executable or operating system. The accompanying [software environment guide](documentation/REPRODUCIBLE_R_ENVIRONMENT.md) describes limitations, synthetic testing and private original-data verification.
+
 ## Quick start: synthetic demonstration
 
 ### Requirements
@@ -153,6 +166,8 @@ Only run this mode if you are the data custodian or have approved access to the 
 
 4. Inspect the results in `outputs/original/tables/`, especially **`15_validation_checks.csv`**. All deterministic checks should pass if the dataset and analysis definitions match the reference.
 5. Review `outputs/original/figures/` and `outputs/original/SESSION_INFO.txt` privately.
+
+**RStudio one-click option for authorised original data:** Open [`RUN_PRIVATE_VALIDATION.R`](RUN_PRIVATE_VALIDATION.R) and click **Source**. The helper runs the exact public modular pipeline with 10,000 bootstrap draws and verifies the local 17-check report. If the default private CSV is missing, it opens a file chooser. This launcher must be run only on a computer authorised to hold the original data; no data are uploaded.
 
 > **RStudio note:** `source("run_all.R")` launches **demo mode by default**. For original mode, use the terminal command above (e.g., RStudio's Terminal tab). Do not switch the public source to original mode or commit a locally edited copy containing private paths.
 
