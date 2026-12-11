@@ -33,7 +33,7 @@ Center IAE and BI by their sample means. Estimate `MA ~ IAE_c + BI_c + IAE_c*BI_
 
 HC3 adjusts OLS coefficient variance using leverage-sensitive residual weights and leaves coefficient estimates unchanged. The code uses normal-reference z-tests to match the original Python analysis, not finite-sample t reference; alternative reference distributions may change p-values.
 
-EH5 has a particularly influential respondent at original row 28 (Cook's distance ~1.9826). Influence is not an error criterion and **is never** an automatic exclusion rule. Temporary leave-one-out regressions are diagnostic only. The Breusch–Pagan test for EH5 was nonsignificant (p ~0.5907), which does not establish homoscedasticity.
+EH5 has at least one highly influential observation (maximum Cook's distance approximately 1.98). Respondent-row identifiers and individual scores are withheld from public documentation; the complete diagnostic outputs stay private. Influence is not an error criterion and **is never** an automatic exclusion rule. Temporary leave-one-out regressions are diagnostic only. The Breusch–Pagan test for EH5 was nonsignificant (p ~0.5907), which does not establish homoscedasticity.
 
 ## Multiple tests, selective inference and design limitations
 
@@ -42,3 +42,8 @@ Eight exploratory hypotheses and multiple supplementary checks were examined wit
 ## Published finding versus reproducibility check
 
 Reproducing numerical estimates verifies **computational consistency** (conditional on source data and implementation), not design validity, construct validity, preregistration, external replication, or causal identification.
+
+
+## Reproduction status (11 December 2026)
+
+The author's original-data R analysis completed successfully using R 4.6.2 and ggplot2 4.0.5. All **17/17 pre-specified numerical comparison checks** included in that local validation report passed; the three bootstrap analyses each returned **10,000 valid resamples**. The public GitHub Actions smoke test and full **synthetic-data** pipeline also passed. These execution outcomes demonstrate computational consistency and functioning software; they do not remove the selection, measurement, confidentiality or causal-identification limitations described above.
