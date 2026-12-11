@@ -1,0 +1,8 @@
+data/private/*
+outputs/
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+*.log
