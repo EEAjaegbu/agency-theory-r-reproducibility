@@ -1,13 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this analysis, cite the published article."
+message: "Cite the published article and the exact software tag or commit used. This main-branch snapshot is an unreleased maintenance version."
 title: "Agency Theory in Nigerian Financial Institutions: R Reproduction"
 authors:
   - family-names: "Ajaegbu"
     given-names: "Ebuka Emmanuel"
     orcid: "https://orcid.org/0009-0000-8244-5633"
-publication_date: 2026-12-11
 type: software
-version: "1.0.1"
+version: "1.0.1-dev"
 repository-code: "https://github.com/EEAjaegbu/agency-theory-r-reproducibility"
 references:
   - type: article

@@ -1,6 +1,6 @@
 # Reproducing the R software environment
 
-This document accompanies the proposed **v1.0.1** maintenance update. It describes a genuine `renv.lock` generated inside a clean GitHub Actions R environment, not an estimated or manually fabricated lockfile.
+This document describes the **v1.0.1** maintenance code already merged into `main`, not yet published as a tagged release. The latest tagged public release remains [v1.0.0](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/releases/tag/v1.0.0). It describes a genuine `renv.lock` generated inside a clean GitHub Actions R environment, not an estimated or manually fabricated lockfile.
 
 ## Recorded software
 

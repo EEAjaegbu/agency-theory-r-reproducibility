@@ -102,7 +102,9 @@ Response mapping is `Strongly disagree = 1`, `Disagree = 2`, `Neither agree nor 
 
 ## Reproducible R environment
 
-The proposed v1.0.1 maintenance update adds a real [`renv.lock`](renv.lock) created on an R 4.6.2 GitHub Actions runner, with `ggplot2` 4.0.5 and recorded dependency versions. To restore the recorded software packages in an R session started from this repository:
+**Version status:** `main` contains the unreleased v1.0.1 maintenance code. The latest tagged public release remains [v1.0.0](https://github.com/EEAjaegbu/agency-theory-r-reproducibility/releases/tag/v1.0.0). Cite the exact tag or commit used; the article DOI is unchanged.
+
+The unreleased v1.0.1 maintenance code already merged into `main` includes a real [`renv.lock`](renv.lock) created on an R 4.6.2 GitHub Actions runner, with `ggplot2` 4.0.5 and recorded dependency versions. To restore the recorded software packages in an R session started from this repository:
 
 ```r
 install.packages("renv")  # only if the package is not already available
